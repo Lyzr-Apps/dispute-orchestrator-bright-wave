@@ -1,0 +1,105 @@
+{
+  "agent_name": "SOP Compliance Agent",
+  "agent_id": "69615171d09b5523633446db",
+  "agent_purpose": "analyzer",
+  "description": "Evaluates dispute compliance against SOPs and provides recommendations with citations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "compliance_status": "string",
+      "eligibility_determination": "string",
+      "policy_violations": [
+        "any"
+      ],
+      "sop_references": [
+        {
+          "sop_id": "string",
+          "sop_section": "string",
+          "citation": "string",
+          "relevance": "string"
+        }
+      ],
+      "recommendation": "string",
+      "reasoning": "string",
+      "confidence_score": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "compliance_status": "requires_review",
+      "eligibility_determination": "conditional",
+      "policy_violations": [],
+      "sop_references": [
+        {
+          "sop_id": "SOP-DELIVERY-001",
+          "sop_section": "4.2.1 Non-Delivery Claims",
+          "citation": "Claims may be filed if an item is not received by the customer within the expected delivery window, subject to evidence requirements.",
+          "relevance": "Applies to disputes involving non-delivery when tracking indicates delivery but the customer asserts non-receipt."
+        },
+        {
+          "sop_id": "SOP-DELIVERY-002",
+          "sop_section": "4.2.3 Proof of Delivery",
+          "citation": "If tracking confirms delivery to the correct address, claim eligibility is conditional on further investigation (e.g., fraud, misdelivery, or proof inaccuracies).",
+          "relevance": "Tracking status showing delivery triggers conditional eligibility pending further review of delivery details and potential fraud."
+        },
+        {
+          "sop_id": "SOP-GENERAL-003",
+          "sop_section": "5.1 Claim Filing Timeframes",
+          "citation": "Disputes must generally be submitted within 30 days of the transaction date.",
+          "relevance": "The 25-day interval meets the timeframe requirement for dispute submission."
+        }
+      ],
+      "recommendation": "escalate",
+      "reasoning": "The claim is within the allowable filing window and concerns non-delivery; however, tracking shows the item as delivered. Per SOP, such claims require additional review to determine if delivery confirmation is sufficient or if there are grounds (e.g., misdelivery, fraudulent confirmation) to support the customer's claim. Adjudication should include a review of delivery address, recipient details, and potential for misdirected parcels.",
+      "confidence_score": 0.85
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-16T15:23:59Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-09T19:09:55.535690",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "compliance_status": "requires_review",
+      "eligibility_determination": "conditional",
+      "policy_violations": [],
+      "sop_references": [
+        {
+          "sop_id": "SOP-DELIVERY-001",
+          "sop_section": "4.2.1 Non-Delivery Claims",
+          "citation": "Claims may be filed if an item is not received by the customer within the expected delivery window, subject to evidence requirements.",
+          "relevance": "Applies to disputes involving non-delivery when tracking indicates delivery but the customer asserts non-receipt."
+        },
+        {
+          "sop_id": "SOP-DELIVERY-002",
+          "sop_section": "4.2.3 Proof of Delivery",
+          "citation": "If tracking confirms delivery to the correct address, claim eligibility is conditional on further investigation (e.g., fraud, misdelivery, or proof inaccuracies).",
+          "relevance": "Tracking status showing delivery triggers conditional eligibility pending further review of delivery details and potential fraud."
+        },
+        {
+          "sop_id": "SOP-GENERAL-003",
+          "sop_section": "5.1 Claim Filing Timeframes",
+          "citation": "Disputes must generally be submitted within 30 days of the transaction date.",
+          "relevance": "The 25-day interval meets the timeframe requirement for dispute submission."
+        }
+      ],
+      "recommendation": "escalate",
+      "reasoning": "The claim is within the allowable filing window and concerns non-delivery; however, tracking shows the item as delivered. Per SOP, such claims require additional review to determine if delivery confirmation is sufficient or if there are grounds (e.g., misdelivery, fraudulent confirmation) to support the customer's claim. Adjudication should include a review of delivery address, recipient details, and potential for misdirected parcels.",
+      "confidence_score": 0.85
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-16T15:23:59Z"
+    }
+  },
+  "test_passed": true
+}

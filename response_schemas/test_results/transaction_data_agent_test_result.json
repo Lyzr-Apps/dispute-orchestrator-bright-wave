@@ -1,0 +1,43 @@
+{
+  "agent_name": "Transaction Data Agent",
+  "agent_id": "6961515ac57d451439d4cef6",
+  "test_message": "Retrieve transaction records for TechStore charge of $299.00 on 2024-12-15, including merchant details and account history",
+  "expected_purpose": "sub-agent",
+  "timestamp": "2026-01-09T19:09:45.272534",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "transaction_records": [
+        {
+          "transaction_id": "TXN5482931",
+          "date": "2024-12-15",
+          "merchant_name": "TechStore",
+          "amount": 299.0,
+          "transaction_type": "purchase",
+          "status": "completed"
+        }
+      ],
+      "merchant_details": {
+        "merchant_name": "TechStore",
+        "merchant_id": "MCH923847",
+        "merchant_category": "Electronics",
+        "previous_disputes": 2
+      },
+      "account_history": {
+        "account_age_days": 860,
+        "total_transactions": 137,
+        "average_transaction_amount": 152.78,
+        "previous_disputes": 1
+      },
+      "sql_query_executed": "SELECT t.transaction_id, t.date, t.merchant_name, t.amount, t.transaction_type, t.status FROM transactions t WHERE t.merchant_name = 'TechStore' AND t.amount = 299.00 AND t.date = '2024-12-15'; SELECT m.merchant_name, m.merchant_id, m.merchant_category, m.previous_disputes FROM merchants m WHERE m.merchant_name = 'TechStore'; SELECT DATEDIFF('2024-12-15', a.open_date) AS account_age_days, COUNT(*) AS total_transactions, AVG(amount) AS average_transaction_amount, a.previous_disputes FROM transactions t JOIN accounts a ON t.account_id = a.account_id WHERE a.user_id = 'agent-test-user';",
+      "records_found": 1
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-18T03:48:52Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"transaction_records\": [\n      {\n        \"transaction_id\": \"TXN5482931\",\n        \"date\": \"2024-12-15\",\n        \"merchant_name\": \"TechStore\",\n        \"amount\": 299.00,\n        \"transaction_type\": \"purchase\",\n        \"status\": \"completed\"\n      }\n    ],\n    \"merchant_details\": {\n      \"merchant_name\": \"TechStore\",\n      \"merchant_id\": \"MCH923847\",\n      \"merchant_category\": \"Electronics\",\n      \"previous_disputes\": 2\n    },\n    \"account_history\": {\n      \"account_age_days\": 860,\n      \"total_transactions\": 137,\n      \"average_transaction_amount\": 152.78,\n      \"previous_disputes\": 1\n    },\n    \"sql_query_executed\": \"SELECT t.transaction_id, t.date, t.merchant_name, t.amount, t.transaction_type, t.status FROM transactions t WHERE t.merchant_name = 'TechStore' AND t.amount = 299.00 AND t.date = '2024-12-15'; SELECT m.merchant_name, m.merchant_id, m.merchant_category, m.previous_disputes FROM merchants m WHERE m.merchant_name = 'TechStore'; SELECT DATEDIFF('2024-12-15', a.open_date) AS account_age_days, COUNT(*) AS total_transactions, AVG(amount) AS average_transaction_amount, a.previous_disputes FROM transactions t JOIN accounts a ON t.account_id = a.account_id WHERE a.user_id = 'agent-test-user';\",\n    \"records_found\": 1\n  },\n  \"metadata\": {\n    \"agent_name\": \"Transaction Data Agent\",\n    \"timestamp\": \"2024-06-18T03:48:52Z\"\n  }\n}"
+}

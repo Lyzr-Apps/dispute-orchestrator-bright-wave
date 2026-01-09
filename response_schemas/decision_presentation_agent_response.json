@@ -1,0 +1,141 @@
+{
+  "agent_name": "Decision Presentation Agent",
+  "agent_id": "696151e4d09b552363344705",
+  "agent_purpose": "assistant",
+  "description": "Presents dispute decision in customer-friendly format with transparent reasoning and next steps",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "final_decision": "string",
+      "decision_summary": "string",
+      "detailed_explanation": {
+        "why_decision_made": "string",
+        "supporting_evidence": [
+          "string"
+        ],
+        "policy_basis": "string",
+        "transaction_analysis": "string"
+      },
+      "financial_impact": {
+        "disputed_amount": "number",
+        "amount_credited": "number",
+        "amount_denied": "number",
+        "processing_timeline": "string"
+      },
+      "next_steps": {
+        "customer_actions": [
+          "string"
+        ],
+        "bank_actions": [
+          "string"
+        ],
+        "appeal_options": "null",
+        "estimated_resolution_date": "string"
+      },
+      "customer_communication": {
+        "tone": "string",
+        "key_message": "string",
+        "contact_information": "string"
+      },
+      "case_closure_status": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "final_decision": "approved",
+      "decision_summary": "Your dispute for the $299 TechStore transaction on 12/15/24 has been approved. A full refund will be issued.",
+      "detailed_explanation": {
+        "why_decision_made": "We approved your dispute because there is evidence that your order was not delivered, and your claim was made within the eligible timeframe.",
+        "supporting_evidence": [
+          "Merchant is a legitimate vendor",
+          "Tracking shows a discrepancy, indicating non-delivery",
+          "Dispute was filed within 60 days of the transaction date"
+        ],
+        "policy_basis": "SOP Section 4.2: Non-delivery disputes are eligible for resolution within 60 days of transaction.",
+        "transaction_analysis": "Reviewed the $299 TechStore purchase from 12/15/24. Verified that the merchant is legitimate, but tracking records show the item was not delivered, supporting your dispute."
+      },
+      "financial_impact": {
+        "disputed_amount": 299,
+        "amount_credited": 299,
+        "amount_denied": 0,
+        "processing_timeline": "5-7 business days"
+      },
+      "next_steps": {
+        "customer_actions": [
+          "Monitor your account for the credited amount.",
+          "No further action needed unless you have questions."
+        ],
+        "bank_actions": [
+          "Process a $299 credit to your account.",
+          "Notify the merchant of the refund decision."
+        ],
+        "appeal_options": null,
+        "estimated_resolution_date": "2024-06-19"
+      },
+      "customer_communication": {
+        "tone": "empathetic",
+        "key_message": "We're pleased to resolve your dispute in your favor. You will receive a full refund for the undelivered TechStore purchase.",
+        "contact_information": "For questions or further assistance, please contact our support at 1-800-555-1234 or help@yourbank.com."
+      },
+      "case_closure_status": "closed"
+    },
+    "metadata": {
+      "agent_name": "Decision Presentation Agent",
+      "timestamp": "2024-06-12T15:20:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-09T19:10:03.080580",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "final_decision": "approved",
+      "decision_summary": "Your dispute for the $299 TechStore transaction on 12/15/24 has been approved. A full refund will be issued.",
+      "detailed_explanation": {
+        "why_decision_made": "We approved your dispute because there is evidence that your order was not delivered, and your claim was made within the eligible timeframe.",
+        "supporting_evidence": [
+          "Merchant is a legitimate vendor",
+          "Tracking shows a discrepancy, indicating non-delivery",
+          "Dispute was filed within 60 days of the transaction date"
+        ],
+        "policy_basis": "SOP Section 4.2: Non-delivery disputes are eligible for resolution within 60 days of transaction.",
+        "transaction_analysis": "Reviewed the $299 TechStore purchase from 12/15/24. Verified that the merchant is legitimate, but tracking records show the item was not delivered, supporting your dispute."
+      },
+      "financial_impact": {
+        "disputed_amount": 299,
+        "amount_credited": 299,
+        "amount_denied": 0,
+        "processing_timeline": "5-7 business days"
+      },
+      "next_steps": {
+        "customer_actions": [
+          "Monitor your account for the credited amount.",
+          "No further action needed unless you have questions."
+        ],
+        "bank_actions": [
+          "Process a $299 credit to your account.",
+          "Notify the merchant of the refund decision."
+        ],
+        "appeal_options": null,
+        "estimated_resolution_date": "2024-06-19"
+      },
+      "customer_communication": {
+        "tone": "empathetic",
+        "key_message": "We're pleased to resolve your dispute in your favor. You will receive a full refund for the undelivered TechStore purchase.",
+        "contact_information": "For questions or further assistance, please contact our support at 1-800-555-1234 or help@yourbank.com."
+      },
+      "case_closure_status": "closed"
+    },
+    "metadata": {
+      "agent_name": "Decision Presentation Agent",
+      "timestamp": "2024-06-12T15:20:00Z"
+    }
+  },
+  "test_passed": true
+}

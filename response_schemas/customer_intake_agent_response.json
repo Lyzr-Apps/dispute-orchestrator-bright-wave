@@ -1,0 +1,126 @@
+{
+  "agent_name": "Customer Intake Agent",
+  "agent_id": "696151c3c57d451439d4cf1a",
+  "agent_purpose": "assistant",
+  "description": "Gathers dispute information through conversational interview and generates structured case summary",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "case_summary": {
+        "case_id": "string",
+        "customer_id": "string",
+        "customer_name": "string",
+        "dispute_date": "string",
+        "dispute_type": "string"
+      },
+      "transaction_details": {
+        "transaction_id": "string",
+        "transaction_date": "string",
+        "merchant_name": "string",
+        "amount": "number",
+        "currency": "string",
+        "description": "string"
+      },
+      "dispute_information": {
+        "dispute_reason": "string",
+        "customer_explanation": "string",
+        "expected_resolution": "string",
+        "supporting_documents": [
+          "any"
+        ],
+        "previous_contact_attempts": "number"
+      },
+      "sentiment_analysis": {
+        "customer_tone": "string",
+        "urgency_level": "string",
+        "satisfaction_risk": "string"
+      },
+      "next_action": "string",
+      "case_ready_for_analysis": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "case_summary": {
+        "case_id": "CS-20240611-0001",
+        "customer_id": "agent-test-user",
+        "customer_name": "",
+        "dispute_date": "2024-06-11",
+        "dispute_type": "product_not_received"
+      },
+      "transaction_details": {
+        "transaction_id": "",
+        "transaction_date": "2023-12-15",
+        "merchant_name": "TechStore",
+        "amount": 299.0,
+        "currency": "USD",
+        "description": ""
+      },
+      "dispute_information": {
+        "dispute_reason": "Product not received",
+        "customer_explanation": "The customer was charged by TechStore for an item that was supposed to be delivered, but despite the tracking showing it was delivered, nothing arrived at their address.",
+        "expected_resolution": "Refund for the undelivered item.",
+        "supporting_documents": [],
+        "previous_contact_attempts": 0
+      },
+      "sentiment_analysis": {
+        "customer_tone": "calm",
+        "urgency_level": "medium",
+        "satisfaction_risk": "medium"
+      },
+      "next_action": "request_additional_info",
+      "case_ready_for_analysis": false
+    },
+    "metadata": {
+      "agent_name": "Customer Intake Agent",
+      "timestamp": "2024-06-11T13:34:52Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-09T19:09:10.199686",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "case_summary": {
+        "case_id": "CS-20240611-0001",
+        "customer_id": "agent-test-user",
+        "customer_name": "",
+        "dispute_date": "2024-06-11",
+        "dispute_type": "product_not_received"
+      },
+      "transaction_details": {
+        "transaction_id": "",
+        "transaction_date": "2023-12-15",
+        "merchant_name": "TechStore",
+        "amount": 299.0,
+        "currency": "USD",
+        "description": ""
+      },
+      "dispute_information": {
+        "dispute_reason": "Product not received",
+        "customer_explanation": "The customer was charged by TechStore for an item that was supposed to be delivered, but despite the tracking showing it was delivered, nothing arrived at their address.",
+        "expected_resolution": "Refund for the undelivered item.",
+        "supporting_documents": [],
+        "previous_contact_attempts": 0
+      },
+      "sentiment_analysis": {
+        "customer_tone": "calm",
+        "urgency_level": "medium",
+        "satisfaction_risk": "medium"
+      },
+      "next_action": "request_additional_info",
+      "case_ready_for_analysis": false
+    },
+    "metadata": {
+      "agent_name": "Customer Intake Agent",
+      "timestamp": "2024-06-11T13:34:52Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,112 @@
+{
+  "agent_name": "Dispute Analysis Coordinator",
+  "agent_id": "69615195c57d451439d4ceff",
+  "agent_purpose": "manager",
+  "description": "Coordinates sub-agents and aggregates transaction and compliance findings into preliminary decision",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "case_id": "string",
+      "preliminary_decision": "string",
+      "decision_confidence": "number",
+      "transaction_findings": {
+        "total_records_analyzed": "number",
+        "relevant_transactions": "number",
+        "merchant_risk_level": "string",
+        "account_standing": "string"
+      },
+      "compliance_findings": {
+        "sop_compliance": "string",
+        "eligibility": "string",
+        "policy_violations_count": "number",
+        "recommendation": "string"
+      },
+      "aggregated_analysis": "string",
+      "next_steps": [
+        "string"
+      ],
+      "requires_manual_review": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "case_id": "CASE-TECHSTORE-2024-12-15",
+      "preliminary_decision": "escalate",
+      "decision_confidence": 0.82,
+      "transaction_findings": {
+        "total_records_analyzed": 1,
+        "relevant_transactions": 1,
+        "merchant_risk_level": "medium",
+        "account_standing": "good"
+      },
+      "compliance_findings": {
+        "sop_compliance": "requires_review",
+        "eligibility": "conditional",
+        "policy_violations_count": 1,
+        "recommendation": "escalate"
+      },
+      "aggregated_analysis": "One relevant transaction was found matching the dispute at TechStore on 2024-12-15 for $299.00. The merchant has medium risk and the customer's account standing is good, with a minor history of previous delivery disputes. SOP compliance review requires additional evidence: the dispute is eligible under policy, but the key compliance check\u2014merchant's proof of delivery (e.g., signature, GPS, photo)\u2014is pending. One policy violation (DEL-001) is possible if proof is lacking. Immediate escalation is recommended for review and evidence acquisition, as per SOP Section 4.2.1 and 2.3.5.",
+      "next_steps": [
+        "Request valid proof of delivery from TechStore (signature, GPS, or photographic confirmation)",
+        "If evidence is not sufficient, prepare to resolve dispute in favor of customer",
+        "Escalate dispute to Level 2/manual review for final decision based on new evidence"
+      ],
+      "requires_manual_review": true
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Coordinator",
+      "timestamp": "2024-06-18T11:25:16Z",
+      "sub_agents_consulted": [
+        "Transaction Data Agent",
+        "SOP Compliance Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-09T19:09:41.325765",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "case_id": "CASE-TECHSTORE-2024-12-15",
+      "preliminary_decision": "escalate",
+      "decision_confidence": 0.82,
+      "transaction_findings": {
+        "total_records_analyzed": 1,
+        "relevant_transactions": 1,
+        "merchant_risk_level": "medium",
+        "account_standing": "good"
+      },
+      "compliance_findings": {
+        "sop_compliance": "requires_review",
+        "eligibility": "conditional",
+        "policy_violations_count": 1,
+        "recommendation": "escalate"
+      },
+      "aggregated_analysis": "One relevant transaction was found matching the dispute at TechStore on 2024-12-15 for $299.00. The merchant has medium risk and the customer's account standing is good, with a minor history of previous delivery disputes. SOP compliance review requires additional evidence: the dispute is eligible under policy, but the key compliance check\u2014merchant's proof of delivery (e.g., signature, GPS, photo)\u2014is pending. One policy violation (DEL-001) is possible if proof is lacking. Immediate escalation is recommended for review and evidence acquisition, as per SOP Section 4.2.1 and 2.3.5.",
+      "next_steps": [
+        "Request valid proof of delivery from TechStore (signature, GPS, or photographic confirmation)",
+        "If evidence is not sufficient, prepare to resolve dispute in favor of customer",
+        "Escalate dispute to Level 2/manual review for final decision based on new evidence"
+      ],
+      "requires_manual_review": true
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Coordinator",
+      "timestamp": "2024-06-18T11:25:16Z",
+      "sub_agents_consulted": [
+        "Transaction Data Agent",
+        "SOP Compliance Agent"
+      ]
+    }
+  },
+  "test_passed": true
+}

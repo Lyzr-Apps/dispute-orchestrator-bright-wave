@@ -1,0 +1,197 @@
+{
+  "workflow_name": "Credit Card Dispute Analysis Management System",
+  "description": "Complete workflow for processing credit card disputes with intake, analysis coordination, and decision presentation",
+  "version": "1.0.0",
+  "created_at": "2026-01-09",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "customer_intake_agent",
+      "type": "Agent",
+      "label": "Customer Intake Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696151c3c57d451439d4cf1a",
+      "agent_name": "Customer Intake Agent",
+      "trigger": "Start Dispute (Chat Interface)",
+      "position": {"x": 300, "y": 200}
+    },
+    {
+      "id": "case_review_checkpoint",
+      "type": "Conditional",
+      "label": "Case Review Checkpoint",
+      "nodeCategory": "conditional",
+      "position": {"x": 500, "y": 200}
+    },
+    {
+      "id": "dispute_analysis_coordinator",
+      "type": "Agent",
+      "label": "Dispute Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "69615195c57d451439d4ceff",
+      "agent_name": "Dispute Analysis Coordinator",
+      "agent_type": "Manager",
+      "trigger": "Submit for Analysis (Case Review Screen)",
+      "managed_agents": [
+        {
+          "id": "6961515ac57d451439d4cef6",
+          "name": "Transaction Data Agent"
+        },
+        {
+          "id": "69615171d09b5523633446db",
+          "name": "SOP Compliance Agent"
+        }
+      ],
+      "position": {"x": 700, "y": 200}
+    },
+    {
+      "id": "transaction_data_agent",
+      "type": "Agent",
+      "label": "Transaction Data Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6961515ac57d451439d4cef6",
+      "agent_name": "Transaction Data Agent",
+      "agent_type": "Sub-Agent",
+      "trigger": "Auto (via Manager)",
+      "position": {"x": 700, "y": 100}
+    },
+    {
+      "id": "sop_compliance_agent",
+      "type": "Agent",
+      "label": "SOP Compliance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69615171d09b5523633446db",
+      "agent_name": "SOP Compliance Agent",
+      "agent_type": "Sub-Agent",
+      "trigger": "Auto (via Manager)",
+      "knowledge_base": {
+        "rag_id": "6961514c979041509ac8eeae",
+        "rag_name": "sopcomplianceknowledgebasep028",
+        "description": "SOP Compliance Knowledge Base"
+      },
+      "position": {"x": 700, "y": 300}
+    },
+    {
+      "id": "decision_presentation_agent",
+      "type": "Agent",
+      "label": "Decision Presentation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696151e4d09b552363344705",
+      "agent_name": "Decision Presentation Agent",
+      "trigger": "Auto (after Manager completes)",
+      "position": {"x": 900, "y": 200}
+    },
+    {
+      "id": "final_output",
+      "type": "Output",
+      "label": "Final Output",
+      "nodeCategory": "end",
+      "position": {"x": 1100, "y": 200}
+    }
+  ],
+  "edges": [
+    {"source": "user_input", "target": "customer_intake_agent"},
+    {"source": "customer_intake_agent", "target": "case_review_checkpoint"},
+    {"source": "case_review_checkpoint", "target": "dispute_analysis_coordinator"},
+    {"source": "dispute_analysis_coordinator", "target": "transaction_data_agent"},
+    {"source": "dispute_analysis_coordinator", "target": "sop_compliance_agent"},
+    {"source": "transaction_data_agent", "target": "dispute_analysis_coordinator"},
+    {"source": "sop_compliance_agent", "target": "dispute_analysis_coordinator"},
+    {"source": "dispute_analysis_coordinator", "target": "decision_presentation_agent"},
+    {"source": "decision_presentation_agent", "target": "final_output"}
+  ],
+  "agents": [
+    {
+      "agent_id": "696151c3c57d451439d4cf1a",
+      "name": "Customer Intake Agent",
+      "type": "Independent",
+      "description": "Conducts empathetic conversational interview to understand dispute context, gathers transaction details, dispute reason, and supporting information, then generates structured case summary",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "trigger": "Start Dispute (Chat Interface)",
+      "response_schema": "response_schemas/customer_intake_agent_response.json"
+    },
+    {
+      "agent_id": "69615195c57d451439d4ceff",
+      "name": "Dispute Analysis Coordinator",
+      "type": "Manager",
+      "description": "Orchestrates dispute investigation workflow, routes case summary to specialized sub-agents, aggregates transaction evidence with SOP evaluation to form preliminary decision",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Submit for Analysis (Case Review Screen)",
+      "managed_agents": [
+        "6961515ac57d451439d4cef6",
+        "69615171d09b5523633446db"
+      ],
+      "response_schema": "response_schemas/dispute_analysis_coordinator_response.json"
+    },
+    {
+      "agent_id": "6961515ac57d451439d4cef6",
+      "name": "Transaction Data Agent",
+      "type": "Sub-Agent",
+      "description": "Converts dispute context into SQL queries, executes against transaction database to retrieve relevant transaction records, merchant details, and account history",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)",
+      "tools": ["Transaction Database (SQL)"],
+      "response_schema": "response_schemas/transaction_data_agent_response.json"
+    },
+    {
+      "agent_id": "69615171d09b5523633446db",
+      "name": "SOP Compliance Agent",
+      "type": "Sub-Agent",
+      "description": "Evaluates dispute against standard operating procedures, determines eligibility criteria, checks policy rules, and provides compliance recommendation with cited SOP references",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)",
+      "knowledge_base": {
+        "rag_id": "6961514c979041509ac8eeae",
+        "rag_name": "sopcomplianceknowledgebasep028",
+        "description": "SOP Compliance Knowledge Base (Vector DB)"
+      },
+      "response_schema": "response_schemas/sop_compliance_agent_response.json"
+    },
+    {
+      "agent_id": "696151e4d09b552363344705",
+      "name": "Decision Presentation Agent",
+      "type": "Independent",
+      "description": "Analyzes complete decision package, synthesizes findings into customer-friendly explanation, presents clear approve/deny decision with transparent reasoning and next steps",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "trigger": "Auto (after Manager completes)",
+      "response_schema": "response_schemas/decision_presentation_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6961514c979041509ac8eeae",
+      "rag_name": "sopcomplianceknowledgebasep028",
+      "name": "SOP Compliance Knowledge Base",
+      "description": "Vector database containing standard operating procedures for credit card dispute eligibility, policy rules, and compliance guidelines",
+      "used_by": ["69615171d09b5523633446db"]
+    }
+  ],
+  "workflow_metadata": {
+    "total_agents": 5,
+    "independent_agents": 2,
+    "manager_agents": 1,
+    "sub_agents": 2,
+    "total_nodes": 8,
+    "total_edges": 9
+  }
+}

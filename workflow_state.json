@@ -1,0 +1,60 @@
+{
+  "workflow_name": "Credit Card Dispute Analysis Management System",
+  "status": "complete",
+  "created_at": "2026-01-09T00:00:00Z",
+  "last_updated": "2026-01-09T00:00:00Z",
+  "agents_created": {
+    "customer_intake_agent": {
+      "agent_id": "696151c3c57d451439d4cf1a",
+      "status": "active",
+      "type": "Independent",
+      "response_schema_saved": true
+    },
+    "dispute_analysis_coordinator": {
+      "agent_id": "69615195c57d451439d4ceff",
+      "status": "active",
+      "type": "Manager",
+      "response_schema_saved": true,
+      "managed_agents": [
+        "6961515ac57d451439d4cef6",
+        "69615171d09b5523633446db"
+      ]
+    },
+    "transaction_data_agent": {
+      "agent_id": "6961515ac57d451439d4cef6",
+      "status": "active",
+      "type": "Sub-Agent",
+      "response_schema_saved": true
+    },
+    "sop_compliance_agent": {
+      "agent_id": "69615171d09b5523633446db",
+      "status": "active",
+      "type": "Sub-Agent",
+      "response_schema_saved": true,
+      "has_knowledge_base": true,
+      "rag_id": "6961514c979041509ac8eeae"
+    },
+    "decision_presentation_agent": {
+      "agent_id": "696151e4d09b552363344705",
+      "status": "active",
+      "type": "Independent",
+      "response_schema_saved": true
+    }
+  },
+  "knowledge_bases": {
+    "sop_compliance_knowledge_base": {
+      "rag_id": "6961514c979041509ac8eeae",
+      "rag_name": "sopcomplianceknowledgebasep028",
+      "status": "active",
+      "used_by": ["69615171d09b5523633446db"]
+    }
+  },
+  "workflow_statistics": {
+    "total_agents": 5,
+    "agents_with_response_schemas": 5,
+    "manager_agents": 1,
+    "sub_agents": 2,
+    "independent_agents": 2,
+    "knowledge_bases": 1
+  }
+}

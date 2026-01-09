@@ -1,0 +1,45 @@
+{
+  "agent_name": "Dispute Analysis Coordinator",
+  "agent_id": "69615195c57d451439d4ceff",
+  "test_message": "Case Summary: Transaction Date: 2024-12-15, Amount: $299.00, Merchant: TechStore, Dispute Reason: Non-delivery of goods, Details: Customer states package marked as delivered but not received at shipping address",
+  "expected_purpose": "manager",
+  "timestamp": "2026-01-09T19:09:41.324880",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "case_id": "CASE-TECHSTORE-2024-12-15",
+      "preliminary_decision": "escalate",
+      "decision_confidence": 0.82,
+      "transaction_findings": {
+        "total_records_analyzed": 1,
+        "relevant_transactions": 1,
+        "merchant_risk_level": "medium",
+        "account_standing": "good"
+      },
+      "compliance_findings": {
+        "sop_compliance": "requires_review",
+        "eligibility": "conditional",
+        "policy_violations_count": 1,
+        "recommendation": "escalate"
+      },
+      "aggregated_analysis": "One relevant transaction was found matching the dispute at TechStore on 2024-12-15 for $299.00. The merchant has medium risk and the customer's account standing is good, with a minor history of previous delivery disputes. SOP compliance review requires additional evidence: the dispute is eligible under policy, but the key compliance check\u2014merchant's proof of delivery (e.g., signature, GPS, photo)\u2014is pending. One policy violation (DEL-001) is possible if proof is lacking. Immediate escalation is recommended for review and evidence acquisition, as per SOP Section 4.2.1 and 2.3.5.",
+      "next_steps": [
+        "Request valid proof of delivery from TechStore (signature, GPS, or photographic confirmation)",
+        "If evidence is not sufficient, prepare to resolve dispute in favor of customer",
+        "Escalate dispute to Level 2/manual review for final decision based on new evidence"
+      ],
+      "requires_manual_review": true
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Coordinator",
+      "timestamp": "2024-06-18T11:25:16Z",
+      "sub_agents_consulted": [
+        "Transaction Data Agent",
+        "SOP Compliance Agent"
+      ]
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"case_id\": \"CASE-TECHSTORE-2024-12-15\",\n    \"preliminary_decision\": \"escalate\",\n    \"decision_confidence\": 0.82,\n    \"transaction_findings\": {\n      \"total_records_analyzed\": 1,\n      \"relevant_transactions\": 1,\n      \"merchant_risk_level\": \"medium\",\n      \"account_standing\": \"good\"\n    },\n    \"compliance_findings\": {\n      \"sop_compliance\": \"requires_review\",\n      \"eligibility\": \"conditional\",\n      \"policy_violations_count\": 1,\n      \"recommendation\": \"escalate\"\n    },\n    \"aggregated_analysis\": \"One relevant transaction was found matching the dispute at TechStore on 2024-12-15 for $299.00. The merchant has medium risk and the customer's account standing is good, with a minor history of previous delivery disputes. SOP compliance review requires additional evidence: the dispute is eligible under policy, but the key compliance check\u2014merchant's proof of delivery (e.g., signature, GPS, photo)\u2014is pending. One policy violation (DEL-001) is possible if proof is lacking. Immediate escalation is recommended for review and evidence acquisition, as per SOP Section 4.2.1 and 2.3.5.\",\n    \"next_steps\": [\n      \"Request valid proof of delivery from TechStore (signature, GPS, or photographic confirmation)\",\n      \"If evidence is not sufficient, prepare to resolve dispute in favor of customer\",\n      \"Escalate dispute to Level 2/manual review for final decision based on new evidence\"\n    ],\n    \"requires_manual_review\": true\n  },\n  \"metadata\": {\n    \"agent_name\": \"Dispute Analysis Coordinator\",\n    \"timestamp\": \"2024-06-18T11:25:16Z\",\n    \"sub_agents_consulted\": [\"Transaction Data Agent\", \"SOP Compliance Agent\"]\n  }\n}"
+}

@@ -1,0 +1,109 @@
+{
+  "agent_name": "Transaction Data Agent",
+  "agent_id": "6961515ac57d451439d4cef6",
+  "agent_purpose": "parser",
+  "description": "Retrieves transaction data, merchant details, and account history from database queries",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "transaction_records": [
+        {
+          "transaction_id": "string",
+          "date": "string",
+          "merchant_name": "string",
+          "amount": "number",
+          "transaction_type": "string",
+          "status": "string"
+        }
+      ],
+      "merchant_details": {
+        "merchant_name": "string",
+        "merchant_id": "string",
+        "merchant_category": "string",
+        "previous_disputes": "number"
+      },
+      "account_history": {
+        "account_age_days": "number",
+        "total_transactions": "number",
+        "average_transaction_amount": "number",
+        "previous_disputes": "number"
+      },
+      "sql_query_executed": "string",
+      "records_found": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "transaction_records": [
+        {
+          "transaction_id": "TXN5482931",
+          "date": "2024-12-15",
+          "merchant_name": "TechStore",
+          "amount": 299.0,
+          "transaction_type": "purchase",
+          "status": "completed"
+        }
+      ],
+      "merchant_details": {
+        "merchant_name": "TechStore",
+        "merchant_id": "MCH923847",
+        "merchant_category": "Electronics",
+        "previous_disputes": 2
+      },
+      "account_history": {
+        "account_age_days": 860,
+        "total_transactions": 137,
+        "average_transaction_amount": 152.78,
+        "previous_disputes": 1
+      },
+      "sql_query_executed": "SELECT t.transaction_id, t.date, t.merchant_name, t.amount, t.transaction_type, t.status FROM transactions t WHERE t.merchant_name = 'TechStore' AND t.amount = 299.00 AND t.date = '2024-12-15'; SELECT m.merchant_name, m.merchant_id, m.merchant_category, m.previous_disputes FROM merchants m WHERE m.merchant_name = 'TechStore'; SELECT DATEDIFF('2024-12-15', a.open_date) AS account_age_days, COUNT(*) AS total_transactions, AVG(amount) AS average_transaction_amount, a.previous_disputes FROM transactions t JOIN accounts a ON t.account_id = a.account_id WHERE a.user_id = 'agent-test-user';",
+      "records_found": 1
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-18T03:48:52Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-09T19:09:45.284684",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "transaction_records": [
+        {
+          "transaction_id": "TXN5482931",
+          "date": "2024-12-15",
+          "merchant_name": "TechStore",
+          "amount": 299.0,
+          "transaction_type": "purchase",
+          "status": "completed"
+        }
+      ],
+      "merchant_details": {
+        "merchant_name": "TechStore",
+        "merchant_id": "MCH923847",
+        "merchant_category": "Electronics",
+        "previous_disputes": 2
+      },
+      "account_history": {
+        "account_age_days": 860,
+        "total_transactions": 137,
+        "average_transaction_amount": 152.78,
+        "previous_disputes": 1
+      },
+      "sql_query_executed": "SELECT t.transaction_id, t.date, t.merchant_name, t.amount, t.transaction_type, t.status FROM transactions t WHERE t.merchant_name = 'TechStore' AND t.amount = 299.00 AND t.date = '2024-12-15'; SELECT m.merchant_name, m.merchant_id, m.merchant_category, m.previous_disputes FROM merchants m WHERE m.merchant_name = 'TechStore'; SELECT DATEDIFF('2024-12-15', a.open_date) AS account_age_days, COUNT(*) AS total_transactions, AVG(amount) AS average_transaction_amount, a.previous_disputes FROM transactions t JOIN accounts a ON t.account_id = a.account_id WHERE a.user_id = 'agent-test-user';",
+      "records_found": 1
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-18T03:48:52Z"
+    }
+  },
+  "test_passed": true
+}
