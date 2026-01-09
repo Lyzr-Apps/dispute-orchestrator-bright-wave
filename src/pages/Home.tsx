@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { callAIAgent, type NormalizedAgentResponse } from '@/utils/aiAgent'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -328,7 +328,7 @@ export default function Home() {
     setDecisionData(null)
   }
 
-  const handleSendMessage = async () => {
+  const handleSendMessage = useCallback(async () => {
     if (!inputMessage.trim() || isLoading) return
 
     const userMessage: ChatMessage = {
@@ -338,12 +338,13 @@ export default function Home() {
     }
 
     setMessages(prev => [...prev, userMessage])
+    const messageToSend = inputMessage
     setInputMessage('')
     setIsLoading(true)
 
     try {
       const result = await callAIAgent(
-        inputMessage,
+        messageToSend,
         AGENTS.CUSTOMER_INTAKE,
         { user_id: userId, session_id: sessionId }
       )
@@ -379,7 +380,7 @@ export default function Home() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [inputMessage, isLoading, userId, sessionId])
 
   const submitForAnalysis = async () => {
     if (!caseData) return
